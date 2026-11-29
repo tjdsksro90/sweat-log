@@ -4,6 +4,7 @@ import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 import { findExercise } from "@/entities/exercise/model/search-exercises";
 import { ExerciseNameInput } from "@/entities/exercise/ui/exercise-name-input";
+import { useUserExercises } from "@/entities/exercise/ui/user-exercises-provider";
 import type { Routine } from "@/entities/routine/model/routine";
 import type { RecentStrengthWorkout } from "@/entities/workout/model/recent-strength";
 import type { RoutineLoadMode } from "@/features/workout/model/routine-form";
@@ -52,7 +53,9 @@ function ExerciseCard({
   onChange: Update;
 }) {
   const label = `${index + 1}번째 종목`;
-  const bodyweight = findExercise(exercise.name)?.bodyweight;
+  // 추천 목록과 같은 내 종목·우선순위로 찾는다. provider가 없으면 사전 종목만 본다.
+  const userExercises = useUserExercises();
+  const bodyweight = findExercise(exercise.name, userExercises?.exercises)?.bodyweight;
   const hintId = `exercise-${exercise.key}-bodyweight`;
   const nameError = errors[`${exerciseErrorKey(exercise.key)}.name`];
   const setsError = errors[`${exerciseErrorKey(exercise.key)}.sets`];
